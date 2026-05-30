@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Credit Risk Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#07111f;
+  --card:#101c2f;
+  --card2:#13233a;
+  --border:rgba(255,255,255,0.08);
+  --text:#ffffff;
+  --muted:#94a3b8;
+  --primary:#3b82f6;
+  --primary2:#2563eb;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --shadow:0 20px 40px rgba(0,0,0,0.35);
+  --radius:24px;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top left,#1d4ed8 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#0f766e 0%,transparent 25%),
+    var(--bg);
+  min-height:100vh;
+  color:var(--text);
+  padding:40px 18px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.hero{
+  background:linear-gradient(135deg,#13233a,#0f172a);
+  border:1px solid var(--border);
+  border-radius:32px;
+  padding:40px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:28px;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:rgba(59,130,246,0.15);
+  top:-80px;
+  right:-80px;
+}
+
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:2;
+}
+
+.brand{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.logo{
+  width:74px;
+  height:74px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#3b82f6,#06b6d4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  box-shadow:0 10px 25px rgba(37,99,235,0.4);
+}
+
+.hero h1{
+  font-size:38px;
+  line-height:1.1;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:700px;
+  line-height:1.7;
+}
+
+.status-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:22px;
+  padding:20px 24px;
+  min-width:220px;
+  backdrop-filter:blur(10px);
+}
+
+.status-label{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.status-value{
+  font-size:28px;
+  font-weight:800;
+  color:#4ade80;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:24px;
+}
+
+@media(max-width:980px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+}
+
+.card{
+  background:rgba(16,28,47,0.95);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:30px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);
+}
+
+.card-title{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+.grid{
+  display:grid;
+  gap:18px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:10px;
+  font-size:14px;
+  font-weight:600;
+  color:#dbeafe;
+}
+
+.input{
+  width:100%;
+  background:#0f172a;
+  border:1px solid rgba(255,255,255,0.08);
+  color:white;
+  padding:16px 18px;
+  border-radius:18px;
+  font-size:15px;
+  outline:none;
+  transition:0.25s;
+}
+
+.input:focus{
+  border-color:#3b82f6;
+  box-shadow:0 0 0 4px rgba(59,130,246,0.15);
+}
+
+.slider-wrap{
+  background:#0f172a;
+  padding:18px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.slider-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+
+.slider-top span{
+  font-weight:700;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:#3b82f6;
+}
+
+.btn{
+  width:100%;
+  border:none;
+  padding:18px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#3b82f6,#2563eb);
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+  transition:0.25s;
+  box-shadow:0 14px 30px rgba(37,99,235,0.35);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.dashboard{
+  display:grid;
+  gap:24px;
+}
+
+.banner{
+  background:linear-gradient(135deg,#14532d,#166534);
+  border-radius:28px;
+  padding:28px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+}
+
+.banner.bad{
+  background:linear-gradient(135deg,#7f1d1d,#991b1b);
+}
+
+.banner h2{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.banner p{
+  color:rgba(255,255,255,0.8);
+}
+
+.score-circle{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.score-circle strong{
+  font-size:34px;
+}
+
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+@media(max-width:780px){
+  .metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+.metric{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:24px;
+}
+
+.metric span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.metric h3{
+  font-size:34px;
+  margin-top:10px;
+}
+
+.analysis{
+  background:var(--card2);
+  border-radius:28px;
+  padding:28px;
+  border:1px solid var(--border);
+}
+
+.analysis-title{
+  margin-bottom:24px;
+  font-size:20px;
+  font-weight:700;
+}
+
+.bar{
+  margin-bottom:18px;
+}
+
+.bar-top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  color:#e2e8f0;
+  font-size:14px;
+}
+
+.track{
+  height:12px;
+  background:#0f172a;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  border-radius:999px;
+}
+
+.suggestions{
+  display:grid;
+  gap:16px;
+}
+
+.tip{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:18px;
+  color:#cbd5e1;
+  line-height:1.6;
+}
+
+.tip strong{
+  color:white;
+}
+
+.footer-note{
+  text-align:center;
+  margin-top:30px;
+  color:#64748b;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="brand">
+          <div class="logo">🏦</div>
+          <div>
+            <h1>AI Credit Risk Intelligence</h1>
+            <p>
+              Enterprise-grade creditworthiness analysis dashboard with modern banking UI,
+              smart approval probability engine, live scoring visualization, and professional
+              analytics experience.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-label">System Status</div>
+        <div class="status-value">ACTIVE</div>
+        <p style="margin-top:10px;color:var(--muted);font-size:13px;line-height:1.6;">
+          Secure offline scoring mode enabled.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <div class="card">
+      <div class="card-title">Customer Information</div>
+
+      <div class="grid">
+
+        <div class="field">
+          <label>Monthly Income</label>
+          <input class="input" type="number" id="income" value="50000">
+        </div>
+
+        <div class="field">
+          <label>Total Existing Debt</label>
+          <input class="input" type="number" id="debt" value="12000">
+        </div>
+
+        <div class="field">
+          <label>Age</label>
+          <input class="input" type="number" id="age" value="28">
+        </div>
+
+        <div class="field">
+          <label>Loan Amount Requested</label>
+          <input class="input" type="number" id="loan" value="20000">
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label>Credit Score</label>
+            <span id="creditScoreValue">720</span>
+          </div>
+
+          <input type="range" min="300" max="900" value="720" id="creditScore"
+          oninput="creditScoreValue.innerText=this.value">
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label>Missed Payments</label>
+            <span id="missedValue">1</span>
+          </div>
+
+          <input type="range" min="0" max="20" value="1" id="missed"
+          oninput="missedValue.innerText=this.value">
+        </div>
+
+        <button class="btn" onclick="analyzeCustomer()">
+          Analyze Credit Profile
+        </button>
+
+      </div>
+    </div>
+
+    <div class="dashboard">
+
+      <div class="banner" id="banner">
+        <div>
+          <h2 id="decision">Creditworthy</h2>
+          <p id="decisionText">
+            Customer demonstrates strong repayment capacity and low lending risk.
+          </p>
+        </div>
+
+        <div class="score-circle">
+          <small>Approval</small>
+          <strong id="approval">91%</strong>
+        </div>
+      </div>
+
+      <div class="metrics">
+
+        <div class="metric">
+          <span>Credit Band</span>
+          <h3 id="band">812</h3>
+        </div>
+
+        <div class="metric">
+          <span>Risk Level</span>
+          <h3 id="risk">Low</h3>
+        </div>
+
+        <div class="metric">
+          <span>Debt Ratio</span>
+          <h3 id="ratio">24%</h3>
+        </div>
+
+        <div class="metric">
+          <span>Model Score</span>
+          <h3 id="model">A+</h3>
+        </div>
+
+      </div>
+
+      <div class="analysis">
+
+        <div class="analysis-title">Feature Intelligence</div>
+
+        <div class="bar">
+          <div class="bar-top">
+            <span>Credit Score Strength</span>
+            <span id="f1">88%</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="fill1" style="width:88%;background:#22c55e"></div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="bar-top">
+            <span>Debt Management</span>
+            <span id="f2">76%</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="fill2" style="width:76%;background:#3b82f6"></div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="bar-top">
+            <span>Payment Reliability</span>
+            <span id="f3">92%</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="fill3" style="width:92%;background:#14b8a6"></div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="bar-top">
+            <span>Loan Affordability</span>
+            <span id="f4">81%</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="fill4" style="width:81%;background:#8b5cf6"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="analysis">
+
+        <div class="analysis-title">AI Recommendations</div>
+
+        <div class="suggestions" id="tips">
+
+          <div class="tip">
+            <strong>Excellent Credit Stability:</strong>
+            Maintain low debt utilization to preserve strong approval confidence.
+          </div>
+
+          <div class="tip">
+            <strong>Financial Health:</strong>
+            Customer profile indicates sustainable repayment capability.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Professional Banking Dashboard UI • Offline Intelligent Scoring Engine • Modern Enterprise Experience
+  </div>
+
+</div>
+
+<script>
+function analyzeCustomer(){
+
+  const income = parseFloat(document.getElementById('income').value) || 0;
+  const debt = parseFloat(document.getElementById('debt').value) || 0;
+  const age = parseFloat(document.getElementById('age').value) || 0;
+  const loan = parseFloat(document.getElementById('loan').value) || 0;
+  const credit = parseFloat(document.getElementById('creditScore').value) || 0;
+  const missed = parseFloat(document.getElementById('missed').value) || 0;
+
+  const dti = debt / Math.max(income,1);
+
+ let score = 0;
+
+score += (credit / 900) * 0.40;
+score += Math.max(0, 1 - missed/20) * 0.25;
+score += Math.max(0, 1 - dti) * 0.20;
+score += Math.max(0, 1 - loan / Math.max(income,1)) * 0.15;
+
+const approval = (score * 100).toFixed(2);
+  const approved = parseFloat(approval) >= 60;
+
+  document.getElementById('approval').innerText = approval + '%';
+  document.getElementById('band').innerText = Math.round(300 + approval * 5.5);
+  document.getElementById('ratio').innerText = Math.round(dti * 100) + '%';
+
+  const banner = document.getElementById('banner');
+
+  if(approved){
+    banner.classList.remove('bad');
+    document.getElementById('decision').innerText = 'Creditworthy';
+    document.getElementById('decisionText').innerText =
+      'Customer demonstrates strong repayment capacity and healthy financial behavior.';
+
+    document.getElementById('risk').innerText = approval > 80 ? 'Low' : 'Medium';
+    document.getElementById('model').innerText = approval > 85 ? 'A+' : 'A';
+  }
+  else{
+    banner.classList.add('bad');
+    document.getElementById('decision').innerText = 'High Risk';
+    document.getElementById('decisionText').innerText =
+      'Financial indicators show elevated lending risk and lower repayment confidence.';
+
+    document.getElementById('risk').innerText = 'High';
+    document.getElementById('model').innerText = 'C';
+  }
+
+  const f1 = Math.min(100,Math.round((credit - 300)/6));
+  const f2 = Math.max(5,100 - Math.round(dti * 100));
+  const f3 = Math.max(5,100 - (missed * 5));
+  const f4 = Math.max(5,100 - Math.round((loan/Math.max(income,1))*50));
+
+  updateBar('f1','fill1',f1);
+  updateBar('f2','fill2',f2);
+  updateBar('f3','fill3',f3);
+  updateBar('f4','fill4',f4);
+
+  const tips = [];
+
+  if(credit < 650){
+    tips.push('Improve credit score above 650 for stronger approval probability.');
+  }
+
+  if(missed > 2){
+    tips.push('Reduce missed payments to increase repayment trust score.');
+  }
+
+  if(dti > 0.45){
+    tips.push('Debt-to-income ratio is high. Reduce liabilities before applying.');
+  }
+
+  if(loan > income){
+    tips.push('Requested loan amount exceeds healthy affordability range.');
+  }
+
+  if(tips.length === 0){
+    tips.push('Excellent customer profile with balanced financial indicators.');
+    tips.push('Profile is suitable for premium lending offers and higher limits.');
+  }
+
+  document.getElementById('tips').innerHTML = tips.map(t => `
+    <div class="tip">
+      <strong>Insight:</strong> ${t}
+    </div>
+  `).join('');
+}
+
+function updateBar(textId, fillId, value){
+  document.getElementById(textId).innerText = value + '%';
+  document.getElementById(fillId).style.width = value + '%';
+}
+
+analyzeCustomer();
+</script>
+
+</body>
+</html>
+
+
+
+
